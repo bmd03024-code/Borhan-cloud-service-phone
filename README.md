@@ -1,43 +1,42 @@
 # BORHAN CLOUD PHONE SERVICE
 
-Responsive front-end prototype for a planned browser-accessible cloud Android service.
+Samsung One UI-inspired browser client plus a separately deployable Android runtime.
 
-## Current status
-This repository currently contains a **UI prototype only**. It does not provision Android virtual machines, stream a live Android screen, store user files in cloud storage, authenticate real users, process payments, or allocate real RAM/storage. Numbers and package cards shown in the interface are illustrative targets, not active resources.
+## What is working now
+- Browser phone shell: lock screen, home screen, app drawer and settings.
+- Static client is hosted on GitHub Pages.
 
-## Pilot planning assumptions
-- Initial registered accounts target: 50–100.
-- Initial simultaneous cloud-phone sessions target: 10–12.
-- Architecture should later scale independently from registered-account count to concurrent sessions.
-- Each customer needs an isolated, persistent Android instance or equivalent securely separated environment, persistent storage, resource quotas, and account lifecycle controls.
+## Android cloud runtime status
+**Not deployed yet.** The browser shell is not an Android operating system. Real Android apps require an Android runtime on a Linux host and a secure interactive screen-streaming gateway. GitHub Pages cannot run Android containers.
 
-## Planned production architecture
-1. **Web client:** responsive browser UI; WebRTC or a suitable remote-display protocol for interactive screen streaming.
-2. **Identity/API:** secure registration, authentication, session authorization, rate limits, audit events and admin roles.
-3. **Orchestration:** queue and scheduler to allocate Android instances; enforce per-user CPU, RAM, disk and concurrency quotas.
-4. **Android runtime:** licensed and technically validated Android virtualization/container solution on dedicated Linux hosts. GitHub Pages cannot run this workload.
-5. **Persistent storage:** isolated per-user volumes, backups, encryption and retention policies.
-6. **Realtime gateway:** authenticated signaling and media transport; TURN may be needed for difficult networks.
-7. **Billing/admin:** subscriptions, payment-provider integration, usage metering, suspension and support tools.
+The `cloud/` directory contains the first runtime deployment scaffold. It uses Redroid (Android in a container) and keeps ADB bound to localhost by default. It is an engineering starting point, not a public multi-user service.
 
-## Important compatibility limits
-- GitHub Pages can host this static prototype; it cannot host Android VMs or a production API.
-- Camera and microphone access require HTTPS, browser permission, and a secure WebRTC/media bridge.
-- A web page cannot directly expose the phone's SIM, cellular radio, or native call stack to a remote Android VM. That requires a separately designed and permissioned companion/telephony integration; iOS has additional restrictions.
-- Banking and payment apps may reject virtual devices, remote environments, uncertified Play services, or device-integrity failures. Test each app with its provider's rules before advertising support.
-- RAM and storage must be reported from the actual provisioned server instance, never from package labels alone.
-- Confirm Android distribution/licensing, app-store terms, privacy, data protection and local telecom/payment requirements before commercial launch.
+### Host requirements
+- Dedicated Linux VPS/host with a compatible kernel and Android binder support.
+- Kernel binder/ashmem (or binderfs) configured as required by the selected Redroid image.
+- Sufficient RAM/CPU/disk; a practical single-user test generally needs several GB RAM.
+- Docker Engine and Docker Compose plugin.
+- Firewall must not expose ADB (port 5555) to the public internet.
 
-## Run locally
-Open `index.html` in a browser, or serve this folder with any static web server.
+### Start a private Android test instance
+1. Review `cloud/README.md` and confirm the host kernel supports the required Android binder devices.
+2. Copy `.env.example` to `.env` and set a strong local configuration.
+3. Run `docker compose up -d` from `cloud/`.
+4. Connect with ADB from the host only: `adb connect 127.0.0.1:5555`.
+
+This starts an Android container only. It does **not** automatically provide Google Play Store, Play Protect certification, screen streaming to the browser, user isolation, backups, or production security. Do not expose it publicly or use it for sensitive accounts.
+
+## Google Play and app compatibility
+Google Play Services and the Play Store are not included by default in generic Redroid images. Google Play distribution, device certification, integrity checks and app licensing must be validated with an appropriately licensed/certified Android provider or approved image. Banking/payment apps may reject virtual devices.
+
+## Production milestones
+- [ ] Provision a Linux host with compatible kernel and enough resources.
+- [ ] Validate Android boot and app installation.
+- [ ] Select a compliant Google Play-enabled/certified runtime if Play Store is required.
+- [ ] Add authenticated per-user Android allocation and persistent volumes.
+- [ ] Add encrypted WebRTC/scrcpy screen streaming and input gateway.
+- [ ] Add quotas, monitoring, backups, abuse controls and recovery.
+- [ ] Load-test concurrent sessions before inviting users.
 
 ## GitHub Pages
-In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. The resulting Pages URL will be shown by GitHub after deployment.
-
-## Next engineering milestones
-- [ ] Enable GitHub Pages for the UI prototype.
-- [ ] Add API service and database for accounts and admin roles.
-- [ ] Select and benchmark an Android runtime on a dedicated server.
-- [ ] Prove one persistent Android session end-to-end before multi-user rollout.
-- [ ] Load-test 10–12 concurrent sessions and size server capacity from measured CPU/RAM/network usage.
-- [ ] Add monitoring, backups, abuse controls, privacy policy and recovery procedures.
+GitHub Pages hosts only the static browser client. The Android runtime must run on a separate server.
