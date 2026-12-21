@@ -27,8 +27,17 @@
  if(name==="Camera"){body.innerHTML='<h2>Camera</h2><p>Open your device camera to take a photo. Browser permission is required.</p><button class="save-button" id="takePhoto">Open camera</button><img id="photoPreview" style="display:none;width:100%;margin-top:15px;border-radius:12px">';$("takePhoto").onclick=()=>$("cameraInput").click();return;}
  if(name==="Phone"){body.innerHTML='<h2>Phone</h2><p>Phone calls are not connected in this browser prototype.</p><div class="demo-tile">Dial pad preview</div>';return;}
  const urls={YouTube:"https://m.youtube.com",Facebook:"https://m.facebook.com",Internet:"https://www.google.com","Play Store":"https://play.google.com/store"};
- if(urls[name]){body.innerHTML='<h2>'+name+'</h2><p>Open the service in a new browser tab.</p><button class="save-button" id="launchExternal">Open '+name+'</button>';$("launchExternal").onclick=()=>window.open(urls[name],"_blank","noopener");return;}
- body.innerHTML='<h2>'+name+'</h2><p>This is an app placeholder in the BORHAN CLOUD PHONE interface. The real Android app environment is not connected yet.</p><div class="demo-tile">App preview</div>';
+ if(urls[name]){
+   body.innerHTML='<div class="embedded-app-toolbar"><span>'+name+'</span><button id="reloadEmbedded">↻</button><button id="openExternal">↗</button></div><div class="embedded-app-loading" id="embeddedStatus">Loading '+name+'…</div><iframe id="embeddedAppFrame" title="'+name+'" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-read; clipboard-write" allowfullscreen style="width:100%;height:calc(100% - 44px);border:0;background:#fff;border-radius:0 0 14px 14px"></iframe>';
+   const frame=$("embeddedAppFrame"),status=$("embeddedStatus");
+   frame.src=urls[name];
+   frame.onload=()=>{status.style.display="none";};
+   $("reloadEmbedded").onclick=()=>{status.style.display="grid";frame.src=urls[name];};
+   $("openExternal").onclick=()=>window.open(urls[name],"_blank","noopener");
+   const timer=setTimeout(()=>{if(status&&status.isConnected){status.innerHTML='This service may block in-app embedding.<br><button id="fallbackExternal" class="save-button">Open in browser</button>';$("fallbackExternal").onclick=()=>window.open(urls[name],"_blank","noopener");}},7000);
+   frame.addEventListener("load",()=>clearTimeout(timer),{once:true});
+   return;
+ }
  }
  $("cameraInput").onchange=e=>{const f=e.target.files[0];if(f){const u=URL.createObjectURL(f);const im=$("photoPreview");if(im){im.src=u;im.style.display="block";}}};
  $("appBack").onclick=()=>show(home);$("appClose").onclick=()=>show(home);
