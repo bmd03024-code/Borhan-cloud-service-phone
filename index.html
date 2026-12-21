@@ -45,6 +45,16 @@
   <section id="appWindow" class="app-window hidden"><div class="app-window-head"><button id="appBack">‹</button><b id="appTitle">App</b><button id="appClose">×</button></div><div id="appBody" class="app-body"></div></section>
   <section id="settingsModal" class="settings-modal hidden"><div class="settings-card"><div class="modal-head"><h2>Lock screen & security</h2><button id="settingsClose">×</button></div><p>Choose how your cloud phone unlocks.</p><label class="lock-option"><input type="radio" name="lockMode" value="swipe"><span><b>Swipe to unlock</b><small>No PIN or pattern</small></span></label><label class="lock-option"><input type="radio" name="lockMode" value="pin"><span><b>PIN</b><small>Unlock with a personal PIN</small></span></label><label class="lock-option"><input type="radio" name="lockMode" value="pattern"><span><b>Pattern</b><small>Draw a pattern to unlock</small></span></label><label class="lock-option disabled-option"><input type="radio" name="lockMode" value="fingerprint" disabled><span><b>Fingerprint</b><small>Requires native biometric integration</small></span></label><div id="credentialArea" class="credential-area hidden"><label id="credentialLabel" for="credentialInput">Set PIN</label><input id="credentialInput" type="password" inputmode="numeric" maxlength="8" placeholder="Enter 4–8 digit PIN"><div id="patternPad" class="pattern-pad hidden"></div><small id="patternHint">Tap at least four dots in order.</small></div><button id="saveLock" class="save-button">Save lock setting</button><small class="security-note">Prototype only: PIN/pattern settings are stored on this browser and are not secure authentication. Do not use a real password.</small></div></section>
   <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+  <aside id="sideBar" class="side-bar" aria-label="Phone navigation controls">
+    <button id="sideBack" aria-label="Back" title="Back">‹</button>
+    <button id="sideHome" aria-label="Home" title="Home">⌂</button>
+    <button id="sideRecent" aria-label="Recent apps" title="Recent apps">⋮</button>
+    <span class="side-divider"></span>
+    <button id="sideNotifications" aria-label="Notifications" title="Notifications">🔔</button>
+    <button id="sideAccessibility" aria-label="Accessibility" title="Accessibility">♿</button>
+    <span id="sideDrag" class="side-drag" title="Drag sidebar">⠿</span>
+  </aside>
+  <section id="recentPanel" class="recent-panel hidden"><div class="recent-head"><b>Recent apps</b><button id="closeAllApps">Close all</button></div><div id="recentCards" class="recent-cards"></div></section>
   <div class="nav-bar" id="navBar"><span></span></div>
 </div>
 <script src="app.js"></script>
