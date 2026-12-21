@@ -3,7 +3,7 @@
  const apps=["Phone","Messages","Camera","Gallery","YouTube","Facebook","Internet","Settings","Calendar","Clock","Files","Play Store","bKash","Nagad"];
  const glyph={Phone:"☎",Messages:"●",Camera:"◉",Gallery:"▧",YouTube:"▶",Facebook:"f",Internet:"◉",Settings:"⚙",Calendar:"▦",Clock:"◷",Files:"▤","Play Store":"▷",bKash:"b",Nagad:"N"};
  const cls={Phone:"app-phone",Messages:"app-message",Camera:"app-camera",Gallery:"app-gallery",YouTube:"app-youtube",Facebook:"app-facebook",Internet:"app-browser",Settings:"app-settings"};
- let lockMode=localStorage.getItem("bcp-lock-mode")||"swipe", savedPin=localStorage.getItem("bcp-demo-pin")||"", savedPattern=localStorage.getItem("bcp-demo-pattern")||"", language="bn";
+ let currentApp="", notificationMuted=localStorage.getItem("bcp-notifications-muted")==="1", accessibilityOn=false;\n let lockMode=localStorage.getItem("bcp-lock-mode")||"swipe", savedPin=localStorage.getItem("bcp-demo-pin")||"", savedPattern=localStorage.getItem("bcp-demo-pattern")||"", language="bn";
  function time(){const d=new Date(),t=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});$("statusTime").textContent=t;$("lockTime").textContent=t;$("quickTime").textContent=t;$("lockDate").textContent=d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"}).toUpperCase();$("lockDay").textContent=d.toLocaleDateString("en-US",{weekday:"long"});$("homeDate").textContent=d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}).toUpperCase();$("greeting").textContent=d.getHours()<12?"Good morning":d.getHours()<18?"Good afternoon":"Good evening";}
  time();setInterval(time,15000);
  function show(el){[lock,home,drawer,quick,win].forEach(x=>x.classList.add("hidden"));el.classList.remove("hidden");}
@@ -22,7 +22,7 @@
  function makeApp(name){const b=document.createElement("button");b.className="app-icon";b.dataset.app=name;const i=document.createElement("i");i.className=cls[name]||"";i.textContent=glyph[name]||"•";const s=document.createElement("span");s.textContent=name;b.append(i,s);b.onclick=()=>openApp(name);return b;}
  apps.forEach(a=>$("drawerGrid").append(makeApp(a)));
  $("appSearch").addEventListener("input",e=>{const q=e.target.value.toLowerCase();[...$("drawerGrid").children].forEach(el=>el.style.display=el.dataset.app.toLowerCase().includes(q)?"":"none");});
- function openApp(name){show(win);$("appTitle").textContent=name;const body=$("appBody");body.innerHTML="";
+ function openApp(name){currentApp=name;show(win);$("appTitle").textContent=name;const body=$("appBody");body.innerHTML="";
  if(name==="Settings"){body.innerHTML='<h2>Settings</h2><div class="demo-tile" id="securitySetting">🔒 Lock screen and security　›</div><div class="demo-tile">☁ Cloud phone information</div><div class="demo-tile">Storage · Not connected</div>';$("securitySetting").onclick=openSettings;return;}
  if(name==="Camera"){body.innerHTML='<h2>Camera</h2><p>Open your device camera to take a photo. Browser permission is required.</p><button class="save-button" id="takePhoto">Open camera</button><img id="photoPreview" style="display:none;width:100%;margin-top:15px;border-radius:12px">';$("takePhoto").onclick=()=>$("cameraInput").click();return;}
  if(name==="Phone"){body.innerHTML='<h2>Phone</h2><p>Phone calls are not connected in this browser prototype.</p><div class="demo-tile">Dial pad preview</div>';return;}
@@ -40,7 +40,21 @@
  }
  }
  $("cameraInput").onchange=e=>{const f=e.target.files[0];if(f){const u=URL.createObjectURL(f);const im=$("photoPreview");if(im){im.src=u;im.style.display="block";}}};
- $("appBack").onclick=()=>show(home);$("appClose").onclick=()=>show(home);
+ $("appBack").onclick=()=>show(home);$("appClose").onclick=()=>{currentApp="";show(home);};
+ function sideBack(){if(!quick.classList.contains("hidden")||!drawer.classList.contains("hidden")||!$("recentPanel").classList.contains("hidden")){ $("recentPanel").classList.add("hidden");show(home);return;}if(!win.classList.contains("hidden")){currentApp="";show(home);return;}if(!modal.classList.contains("hidden")){modal.classList.add("hidden");return;}if(!home.classList.contains("hidden")){openDrawer();return;}unlock();}
+ $("sideBack").onclick=sideBack;
+ $("sideHome").onclick=()=>{currentApp="";$("recentPanel").classList.add("hidden");modal.classList.add("hidden");show(home);};
+ $("sideRecent").onclick=()=>{const panel=$("recentPanel"),cards=$("recentCards");panel.classList.toggle("hidden");if(!panel.classList.contains("hidden")){cards.innerHTML=currentApp?'<div class="recent-card"><b>'+currentApp+'</b><button id="resumeRecent">Open</button><button id="dismissRecent">×</button></div>':'<p>No recent apps</p>';if(currentApp){$("resumeRecent").onclick=()=>{panel.classList.add("hidden");openApp(currentApp);};$("dismissRecent").onclick=()=>{currentApp="";panel.classList.add("hidden");show(home);};}}};
+ $("closeAllApps").onclick=()=>{currentApp="";$("recentPanel").classList.add("hidden");show(home);};
+ function updateMute(){ $("sideBar").classList.toggle("is-muted",notificationMuted);$("sideNotifications").textContent=notificationMuted?"🔕":"🔔";$("sideNotifications").title=notificationMuted?"Notifications muted":"Notifications on"; }
+ $("sideNotifications").onclick=()=>{notificationMuted=!notificationMuted;localStorage.setItem("bcp-notifications-muted",notificationMuted?"1":"0");updateMute();};
+ $("sideAccessibility").onclick=()=>{accessibilityOn=!accessibilityOn;$("sideBar").classList.toggle("accessibility-on",accessibilityOn);document.documentElement.style.fontSize=accessibilityOn?"18px":"";};
+ updateMute();
+ // Drag the complete right-side rail vertically; clamp it inside the phone viewport.
+ let dragRail=false,dragOffset=0;const rail=$("sideBar"),handle=$("sideDrag");
+ handle.addEventListener("pointerdown",e=>{dragRail=true;dragOffset=e.clientY-rail.getBoundingClientRect().top;handle.setPointerCapture(e.pointerId);});
+ handle.addEventListener("pointermove",e=>{if(!dragRail)return;const shell=$("phoneOS").getBoundingClientRect();let y=e.clientY-shell.top-dragOffset;y=Math.max(35,Math.min(shell.height-rail.offsetHeight-30,y));rail.style.top=y+"px";rail.style.transform="none";});
+ handle.addEventListener("pointerup",()=>dragRail=false);handle.addEventListener("pointercancel",()=>dragRail=false);
  // Simple swipe navigation for drawer and quick panel
  let sy=0;document.addEventListener("touchstart",e=>{sy=e.touches[0].clientY},{passive:true});document.addEventListener("touchend",e=>{const dy=e.changedTouches[0].clientY-sy;if(!lock.classList.contains("hidden")&&dy< -70)unlock();else if(!home.classList.contains("hidden")&&dy< -65)openDrawer();else if(!home.classList.contains("hidden")&&dy>90&&sy<80)openQuick();else if(!drawer.classList.contains("hidden")&&dy>65)show(home);else if(!quick.classList.contains("hidden")&&dy< -60)show(home);},{passive:true});
  // Make the navigation pill return to the home screen.
