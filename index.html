@@ -1,21 +1,51 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="description" content="BORHAN CLOUD PHONE SERVICE — cloud phone management prototype">
-<title>BORHAN CLOUD PHONE SERVICE</title><link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#10182b"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><title>BORHAN CLOUD PHONE</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#"><span class="brand-icon">B</span><span>BORHAN <b>CLOUD PHONE</b><small>YOUR ANDROID, IN THE CLOUD</small></span></a><div class="top-actions"><span class="status"><i></i> Prototype</span><button class="ghost" id="installBtn" hidden>Install</button><button class="ghost" id="langBtn">EN</button><button class="avatar" aria-label="Account">B</button></div></header>
-<main class="layout">
-<aside class="sidebar"><div class="profile"><div class="avatar big">B</div><div><b>Welcome, Borhan</b><small>Personal cloud space</small></div></div><nav><a class="active" href="#overview">▦ <span data-bn="ওভারভিউ" data-en="Overview">ওভারভিউ</span></a><a href="#phone">▣ <span data-bn="আমার ক্লাউড ফোন" data-en="My Cloud Phone">আমার ক্লাউড ফোন</span></a><a href="#plans">◇ <span data-bn="প্যাকেজ ও ব্যবহার" data-en="Plans & Usage">প্যাকেজ ও ব্যবহার</span></a><a href="#security">♧ <span data-bn="নিরাপত্তা" data-en="Security">নিরাপত্তা</span></a></nav><div class="side-note"><span class="pulse"></span> Pilot environment<br><small>Real cloud Android server not connected yet.</small></div></aside>
-<section class="content" id="overview">
-<div class="welcome"><div><p class="eyebrow">CLOUD PHONE CONTROL CENTER</p><h1 data-bn="আপনার ফোন, এখন ক্লাউডে।" data-en="Your phone. Now in the cloud.">আপনার ফোন, এখন ক্লাউডে।</h1><p data-bn="যেকোনো ডিভাইসের ব্রাউজার থেকে আপনার ব্যক্তিগত Android পরিবেশ ব্যবহারের পরিকল্পনা।" data-en="A planned personal Android environment accessible from any device browser.">যেকোনো ডিভাইসের ব্রাউজার থেকে আপনার ব্যক্তিগত Android পরিবেশ ব্যবহারের পরিকল্পনা।</p></div><div class="hero-mark">☁</div></div>
-<div class="notice"><b>DEMO MODE</b><span>এই ড্যাশবোর্ডটি UI prototype। এখনো বাস্তব Android VM, cloud storage বা app streaming চালু হয়নি।</span></div>
-<div class="section-head"><div><p class="eyebrow">YOUR SUBSCRIPTION</p><h2>Cloud phone overview</h2></div><span class="tag">Pilot plan</span></div>
-<div class="stats"><article class="stat"><span class="stat-icon">▣</span><small>Phone status</small><strong>Not provisioned</strong><em>Waiting for cloud server</em></article><article class="stat"><span class="stat-icon">▤</span><small>RAM allocation</small><strong>— GB</strong><em>Will show actual VM RAM</em></article><article class="stat"><span class="stat-icon">▧</span><small>Storage</small><strong>— GB</strong><em>Persistent disk not connected</em></article><article class="stat"><span class="stat-icon">⌁</span><small>Active sessions</small><strong>0 / 12</strong><em>Pilot concurrency target</em></article></div>
-<div class="phone-section" id="phone"><div class="section-head"><div><p class="eyebrow">PERSONAL ANDROID</p><h2>My cloud phone</h2></div><span class="tag muted">Not connected</span></div><div class="phone-card"><div class="phone-preview"><div class="phone-camera"></div><div class="phone-screen"><div class="phone-time">09:41</div><div class="phone-date">Monday · Cloud device</div><div class="app-grid"><span>▶<small>YouTube</small></span><span>f<small>Facebook</small></span><span>◎<small>Browser</small></span><span>▦<small>Gallery</small></span><span>⚙<small>Settings</small></span><span>＋<small>More apps</small></span></div><div class="dock"><span>☎</span><span>◎</span><span>▣</span><span>▤</span></div></div></div><div class="phone-info"><span class="tag">CLOUD DEVICE PREVIEW</span><h3>Your Android workspace</h3><p>When a cloud Android instance is connected, this area will display its live screen. Your files and apps will be stored on your assigned server disk.</p><button class="primary" disabled title="Available after server setup">Start cloud phone · Coming soon</button><small>Camera, microphone and device integrations require secure browser permissions and backend services.</small></div></div></div>
-<div class="section-head" id="plans"><div><p class="eyebrow">RESOURCE PLANS</p><h2>Choose your future package</h2></div></div><div class="plans"><article><span class="tag">STARTER</span><h3>4 GB RAM</h3><p>128 GB cloud storage</p><small>Illustrative package · not active</small></article><article class="featured"><span class="tag">POPULAR</span><h3>8 GB RAM</h3><p>256 GB cloud storage</p><small>Illustrative package · not active</small></article><article><span class="tag">PRO</span><h3>12 GB RAM</h3><p>512 GB cloud storage</p><small>Illustrative package · not active</small></article></div>
-<div class="section-head" id="security"><div><p class="eyebrow">PLATFORM ROADMAP</p><h2>What comes next</h2></div></div><div class="roadmap"><div><b>01</b><span><strong>Account system</strong><small>Secure registration, login and user roles</small></span><em>Next</em></div><div><b>02</b><span><strong>Cloud Android server</strong><small>Persistent Android instances and remote display</small></span><em>Backend required</em></div><div><b>03</b><span><strong>Billing and admin</strong><small>Plans, payments, quotas and support controls</small></span><em>Planned</em></div><div><b>04</b><span><strong>Device integrations</strong><small>Camera, microphone and carefully scoped connectivity</small></span><em>Compatibility test</em></div></div>
-<footer>© 2026 BORHAN CLOUD PHONE SERVICE <span>Independent cloud service prototype · Not affiliated with Samsung</span></footer>
-</section></main><script src="app.js"></script></body></html>
+<div id="phoneOS" class="os-shell">
+  <div class="statusbar"><span id="statusTime">9:41</span><span class="status-right">● <span>▮▮▮</span> ▰</span></div>
+  <section id="lockScreen" class="lock-screen">
+    <div class="lock-wallpaper"></div><div class="lock-top"><span id="lockDate">MONDAY, DECEMBER 21</span><span>◉ &nbsp; Wi-Fi &nbsp; ▰</span></div>
+    <div class="lock-clock"><div id="lockTime">9:41</div><span id="lockDay">Monday</span></div>
+    <div class="lock-notification"><span class="notif-icon">B</span><div><b>BORHAN CLOUD PHONE</b><small>Your personal phone space is ready.</small></div><time>now</time></div>
+    <div class="lock-bottom"><div class="lock-shortcuts"><button id="lockCamera" aria-label="Camera">◉</button><button id="lockTorch" aria-label="Flashlight">☼</button></div><div class="unlock-area" id="unlockArea"><div class="swipe-chevron">⌃</div><span id="unlockHint">Swipe up to unlock</span></div></div>
+  </section>
+  <section id="homeScreen" class="home-screen hidden">
+    <div class="home-wallpaper"></div>
+    <div class="home-top"><span id="homeDate">MON, DEC 21</span><button id="quickOpen" aria-label="Quick settings">⌄</button></div>
+    <div class="weather-widget"><div><small>Good day</small><strong id="greeting">Welcome</strong><span>Cloud phone · S20-style UI</span></div><div class="weather-symbol">☀</div></div>
+    <div class="home-apps">
+      <button class="app-icon" data-app="Phone"><i class="app-phone">☎</i><span>Phone</span></button>
+      <button class="app-icon" data-app="Messages"><i class="app-message">●</i><span>Messages</span></button>
+      <button class="app-icon" data-app="Camera"><i class="app-camera">◉</i><span>Camera</span></button>
+      <button class="app-icon" data-app="Gallery"><i class="app-gallery">▧</i><span>Gallery</span></button>
+      <button class="app-icon" data-app="YouTube"><i class="app-youtube">▶</i><span>YouTube</span></button>
+      <button class="app-icon" data-app="Facebook"><i class="app-facebook">f</i><span>Facebook</span></button>
+      <button class="app-icon" data-app="Browser"><i class="app-browser">◉</i><span>Internet</span></button>
+      <button class="app-icon" data-app="Settings"><i class="app-settings">⚙</i><span>Settings</span></button>
+    </div>
+    <div class="home-dock">
+      <button class="app-icon" data-app="Phone"><i class="app-phone">☎</i><span>Phone</span></button>
+      <button class="app-icon" data-app="Messages"><i class="app-message">●</i><span>Messages</span></button>
+      <button class="app-icon" data-app="Browser"><i class="app-browser">◉</i><span>Internet</span></button>
+      <button class="app-icon" data-app="Camera"><i class="app-camera">◉</i><span>Camera</span></button>
+    </div>
+    <button id="drawerHandle" class="drawer-handle" aria-label="Open apps">⌃<small>Swipe up for apps</small></button>
+  </section>
+  <section id="appDrawer" class="app-drawer hidden">
+    <div class="drawer-head"><button id="drawerClose">⌄</button><input id="appSearch" type="search" placeholder="Search apps"><span>⋮</span></div>
+    <h3>All apps</h3><div class="drawer-grid" id="drawerGrid"></div>
+  </section>
+  <section id="quickPanel" class="quick-panel hidden">
+    <div class="quick-head"><span id="quickTime">9:41</span><button id="quickClose">Done</button></div><div class="quick-tiles"><button>◉<small>Wi-Fi</small></button><button>▰<small>Bluetooth</small></button><button>☼<small>Flashlight</small></button><button>◐<small>Dark mode</small></button></div><div class="brightness"><span>☼</span><input type="range" min="20" max="100" value="85"></div><button class="settings-row" id="openSettings">⚙ &nbsp; Phone settings <span>›</span></button></section>
+  <section id="appWindow" class="app-window hidden"><div class="app-window-head"><button id="appBack">‹</button><b id="appTitle">App</b><button id="appClose">×</button></div><div id="appBody" class="app-body"></div></section>
+  <section id="settingsModal" class="settings-modal hidden"><div class="settings-card"><div class="modal-head"><h2>Lock screen & security</h2><button id="settingsClose">×</button></div><p>Choose how your cloud phone unlocks.</p><label class="lock-option"><input type="radio" name="lockMode" value="swipe"><span><b>Swipe to unlock</b><small>No PIN or pattern</small></span></label><label class="lock-option"><input type="radio" name="lockMode" value="pin"><span><b>PIN</b><small>Unlock with a personal PIN</small></span></label><label class="lock-option"><input type="radio" name="lockMode" value="pattern"><span><b>Pattern</b><small>Draw a pattern to unlock</small></span></label><label class="lock-option disabled-option"><input type="radio" name="lockMode" value="fingerprint" disabled><span><b>Fingerprint</b><small>Requires native biometric integration</small></span></label><div id="credentialArea" class="credential-area hidden"><label id="credentialLabel" for="credentialInput">Set PIN</label><input id="credentialInput" type="password" inputmode="numeric" maxlength="8" placeholder="Enter 4–8 digit PIN"></div><button id="saveLock" class="save-button">Save lock setting</button><small class="security-note">Prototype only: PIN/pattern settings are stored on this browser and are not secure authentication. Do not use a real password.</small></div></section>
+  <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+  <div class="nav-bar" id="navBar"><span></span></div>
+</div>
+<script src="app.js"></script>
+</body></html>
